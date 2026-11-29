@@ -424,7 +424,13 @@ proc turn*(
     case resolved[seat].source
     of osLlm: inc sim.stats[seat].llmTurns
     of osFallback: inc sim.stats[seat].fallbackTurns
-    of osExternal: discard
+    of osExternal:
+      # External describes the transport. The selected attempt identifies the actor.
+      let decision = engine.decisions[seat]
+      for attempt in decision.attempts:
+        if decision.selectedAttemptId == some(attempt.attemptId) and attempt.origin == aoModel:
+          inc sim.stats[seat].llmTurns
+          break
     of osScripted: discard
     engine.decisions[seat].executedAction = resolved[seat].actionJson()
     if resolved[seat].source == osScripted:

@@ -3,6 +3,7 @@
 ## no-show path.
 
 import std/[json, monotimes, options, os, strutils, times]
+import bitworld/decision_trajectory
 import lib/helpers
 import tandem/[decide, server]
 
@@ -76,11 +77,15 @@ proc externalOrderUsesTheReplayRecord() =
       seq[BatchReply] {.closure, gcsafe.} =
     discard timeoutSeconds
     for call in calls:
-      result.add BatchReply(seat: call.seat, ok: true, text: $(%*{
-        "type": "decision", "turn": call.turn,
-        "action": {"drive": [1, 0], "effort": 0.5,
-                   "yield": 0.2, "twist": 0, "brace": 0.1}
-      }))
+      let action = %*{"drive": [1, 0], "effort": 0.5,
+                      "yield": 0.2, "twist": 0, "brace": 0.1}
+      var reply = BatchReply(seat: call.seat, ok: true, text: $(%*{
+        "type": "decision", "turn": call.turn, "action": action}))
+      if call.seat == ord(Cobalt):
+        var attempt = newDecisionAttempt("external", "model-player", aoModel)
+        attempt.response = %($action)
+        reply.evidence = attemptEvidenceJson(attempt)
+      result.add(reply)
   let engine = newTurnEngine(batch)
   for seat in Seat:
     engine.policies[seat] = SeatPolicy(
@@ -90,6 +95,7 @@ proc externalOrderUsesTheReplayRecord() =
   engine.applyRecords(sim)
   for seat in Seat:
     doAssert sim.activeOrder[ord(seat)].source == osExternal
+  doAssert parseJson(sim.playerResultsJson())["llmTurns"] == %*[1, 0]
   report "external decisions install quantized orders through replay records"
 
 proc interBatchFloor() =
