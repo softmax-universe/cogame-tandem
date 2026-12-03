@@ -54,7 +54,7 @@ To field a prompt policy, build `Dockerfile.ordinary-player` and configure
 ```bash
 coworld upload-policy coworld-tandem-ordinary:latest --name my-tandem \
   --run "python player.py" --secret-env PLAYER_PROMPT="<your strategy>" \
-  --use-llm --llm-model anthropic/claude-haiku-4.5
+  --use-llm --llm-model anthropic/claude-haiku-5.5
 ```
 
 or run a scripted seat: `PLAYER_SCRIPTED=porter` (the strain-arbitrated

@@ -78,7 +78,7 @@ def choose(
                 "COWORLD_LLM_ENDPOINT or ANTHROPIC_API_KEY is required for model play"
             )
         model = (
-            os.environ.get("COWORLD_LLM_MODEL", "anthropic/claude-haiku-4.5")
+            os.environ.get("COWORLD_LLM_MODEL", "anthropic/claude-haiku-5.5")
             if endpoint
             else os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5-20251001")
         )

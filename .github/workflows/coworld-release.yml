@@ -252,7 +252,7 @@ jobs:
                   for key, value in (row.get("env") or {}).items():
                       cmd += ["--secret-env", f"{key}={value}"]
                   if "PLAYER_PROMPT" in (row.get("env") or {}):
-                      cmd += ["--use-llm", "--llm-model", "anthropic/claude-haiku-4.5"]
+                      cmd += ["--use-llm", "--llm-model", "anthropic/claude-haiku-5.5"]
                   # The command is NOT echoed: --secret-env values are policy secrets.
                   print(f"::group::upload-policy {name} ({image}) as {player or 'the token owner'}",
                         flush=True)
