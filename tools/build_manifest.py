@@ -286,7 +286,7 @@ manifest = {
             "run": ["/bin/tandem-player"],
             "env": {
                 "COWORLD_LLM_ENABLED": "true",
-                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-4.5",
+                "COWORLD_LLM_MODEL": "anthropic/claude-haiku-5.5",
                 "PLAYER_POLICY_LABEL": "tandem-model",
             },
             "source_url": SOURCE,
