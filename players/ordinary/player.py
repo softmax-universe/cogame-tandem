@@ -96,7 +96,7 @@ def choose(
             "messages": [{"role": "user", "content": user}],
         }
         decoder = {"max_tokens": 500}
-        if thinking is not None:
+        if thinking is not None or (not checkpoint and model == "anthropic/claude-haiku-5.5"):
             request_body["thinking"] = {"type": "disabled"}
             decoder["thinking"] = {"type": "disabled"}
         body = json.dumps(request_body).encode()
